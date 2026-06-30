@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فراخ طازه يوم بيوم | Chickiez</title>
+    
+    <!-- خط كايرو المتميز للعلامات التجارية الراقية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة أيقونات خفيفة ونظيفة -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* 
+        ========================================================
+        1. نظام الألوان المتناسق (مستوحى من الشعار - هادئ ومريح)
+        ========================================================
+        */
+        :root {
+            --brand-red: #E3182D;         /* أحمر الشعار الأصلي */
+            --brand-red-muted: #c41526;   /* أحمر هادئ للتفاعلات */
+            
+            --bg-body: #080808;           /* أسود عميق هادئ جداً للخلفية */
+            --bg-card: #121212;           /* رمادي داكن للبطاقات (Flat) */
+            --bg-input: #1a1a1a;
+            
+            --text-primary: #F5F5F5;      /* أبيض مريح للعين */
+            --text-secondary: #999999;    /* رمادي للنصوص الفرعية */
+            
+            --border-soft: #222222;       /* حدود ناعمة جداً غير مزعجة */
+            
+            --transition: all 0.3s ease;
+        }
+
+        /* 
+        ========================================================
+        2. الإعدادات الأساسية
+        ========================================================
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; outline: none; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+        ul { list-style: none; }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 
+        ========================================================
+        3. شريط التنقل العلوي (نظيف وبسيط)
+        ========================================================
+        */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background-color: rgba(8, 8, 8, 0.95);
+            border-bottom: 1px solid var(--border-soft);
+            z-index: 100;
+            padding: 16px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+        }
+
+        .brand-logo svg {
+            color: var(--brand-red);
+        }
+
+        .cart-btn {
+            position: relative;
+            color: var(--text-primary);
+            padding: 8px;
+            transition: var(--transition);
+        }
+
+        .cart-btn:hover { color: var(--brand-red); }
+
+        .cart-badge {
+            position: absolute;
+            top: 0; right: 0;
+            background-color: var(--brand-red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            height: 18px; min-width: 18px;
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 4px;
+        }
+
+        /* 
+        ========================================================
+        4. قسم البداية (Hero Section) - هدوء وثقة
+        ========================================================
+        */
+        .hero {
+            padding: 160px 0 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+        }
+
+        .hero-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 40px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .hero-messages li {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hero-messages li::before {
+            content: "";
+            display: block;
+            width: 6px; height: 6px;
+            background-color: var(--brand-red);
+            border-radius: 50%;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-red);
+            color: #ffffff;
+            padding: 16px 48px;
+            border-radius: 4px; /* زوايا حادة قليلاً للطابع الرسمي */
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-red-muted);
+        }
+
+        /* 
+        ========================================================
+        5. شريط الأقسام (تصميم مسطح ونظيف)
+        ========================================================
+        */
+        .category-nav {
+            position: sticky;
+            top: 73px;
+            background-color: var(--bg-body);
+            border-bottom: 1px solid var(--border-soft);
+            z-index: 90;
+            padding: 0;
+        }
+
+        .cat-list {
+            display: flex;
+            gap: 32px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 20px 0;
+        }
+        .cat-list::-webkit-scrollbar { display: none; }
+
+        .cat-link {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .cat-link:hover, .cat-link.active {
+            color: var(--text-primary);
+        }
+
+        .cat-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -21px; left: 0;
+            width: 100%; height: 2px;
+            background-color: var(--brand-red);
+        }
+
+        /* 
+        ========================================================
+        6. شبكة المنتجات (البطاقات)
+        ========================================================
+        */
+        .menu-section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .menu-section:last-of-type { border-bottom: none; }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .section-title span { color: var(--text-secondary); font-weight: 400; font-size: 1.2rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        @media (hover: hover) {
+            .product-card:hover {
+                border-color: #333333;
+            }
+        }
+
+        .card-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background-color: #1a1a1a;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-image img {
+            width: 100%; height: 100%;
+            position: absolute;
+            top: 0; left: 0;
+        }
+
+        /* أيقونة مؤقتة في حال عدم وجود صورة */
+        .placeholder-icon {
+            color: #333;
+            width: 48px; height: 48px;
+        }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: var(--brand-red);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .qty-wrapper {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            border-radius: 4px;
+        }
+
+        .qty-btn {
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-primary);
+        }
+        .qty-btn:hover { background-color: #2a2a2a; }
+
+        .qty-input {
+            width: 36px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .btn-add {
+            flex-grow: 1;
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-soft);
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-add:hover {
+            background-color: var(--text-primary);
+            color: var(--bg-body);
+        }
+
+        /* 
+        ========================================================
+        7. السلة الجانبية (Smart Cart)
+        ========================================================
+        */
+        .cart-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+        .cart-overlay.active { opacity: 1; visibility: visible; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0; left: -400px;
+            width: 100%; max-width: 400px; height: 100%;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border-soft);
+            z-index: 1001;
+            display: flex; flex-direction: column;
+            transition: transform 0.4s ease;
+        }
+        .cart-overlay.active .cart-drawer { transform: translateX(400px); }
+
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .cart-header h3 { font-size: 1.2rem; font-weight: 600; }
+
+        .cart-close { color: var(--text-secondary); padding: 4px; }
+        .cart-close:hover { color: var(--text-primary); }
+
+        .cart-body {
+            flex-grow: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex; flex-direction: column; gap: 16px;
+        }
+
+        .empty-cart {
+            text-align: center; color: var(--text-secondary);
+            margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+        }
+
+        .cart-item {
+            background-color: var(--bg-body);
+            border: 1px solid var(--border-soft);
+            padding: 16px; border-radius: 4px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .cart-item-details h4 { font-size: 1rem; margin-bottom: 4px; }
+        .cart-item-details span { font-size: 0.85rem; color: var(--text-secondary); }
+        .cart-item-remove { color: var(--text-secondary); transition: 0.2s; }
+        .cart-item-remove:hover { color: var(--brand-red); }
+
+        .cart-footer {
+            padding: 24px;
+            border-top: 1px solid var(--border-soft);
+            background-color: var(--bg-body);
+        }
+
+        .cart-notes {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            color: var(--text-primary);
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            resize: none;
+            font-size: 0.95rem;
+        }
+        .cart-notes:focus { outline: 1px solid var(--text-secondary); }
+
+        .btn-whatsapp {
+            width: 100%;
+            background-color: var(--brand-red);
+            color: #fff;
+            padding: 16px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: var(--transition);
+        }
+        .btn-whatsapp:hover { background-color: var(--brand-red-muted); }
+
+        /* 
+        ========================================================
+        8. أزرار الفلوتنج والفوتر
+        ========================================================
+        */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px; left: 30px; /* يسار الشاشة ليناسب التصميم العربي */
+            background-color: var(--brand-red);
+            color: #fff;
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 90;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+        }
+        .floating-wa:hover { transform: translateY(-5px); }
+
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid var(--border-soft);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 120px 0 60px; }
+            .grid { grid-template-columns: 1fr; gap: 16px; }
+            .cart-drawer { max-width: 85%; }
+            .btn-primary { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <header class="navbar">
+        <div class="container">
+            <div class="brand-logo">
+                <i data-lucide="bird"></i>
+                Chickiez
+            </div>
+            <button class="cart-btn" onclick="toggleCart()">
+                <i data-lucide="shopping-bag"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero container">
+        <h1>فراخ طازه يوم بيوم</h1>
+        
+        <ul class="hero-messages">
+            <li>طعم يخليك ترجع تاني</li>
+            <li>تتبيلات مخصوصه بطعم مختلف</li>
+            <li>نضافه تضمنلك احسن جوده</li>
+        </ul>
+
+        <button class="btn-primary" onclick="scrollToMenu()">
+            اطلب عبر واتساب
+        </button>
+    </section>
+
+    <!-- شريط الأقسام -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul class="cat-list">
+                <li><a href="#crispy" class="cat-link active">Crispy (مقرمش)</a></li>
+                <li><a href="#spiced" class="cat-link">Spiced (متبل)</a></li>
+                <li><a href="#raw" class="cat-link">Raw (طازج)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- قائمة الطعام -->
+    <main class="container">
+
+        <!-- ============================================== -->
+        <!-- قسم المقرمش (Crispy) -->
+        <!-- ============================================== -->
+        <section id="crispy" class="menu-section">
+            <h2 class="section-title">Crispy <span>(مقرمش)</span></h2>
+            <div class="grid">
+                
+                <!-- بداية بلوك منتج (سهل النسخ والتعديل) -->
+                <div class="product-card" data-id="c1" data-name="برجر فراخ" data-category="Crispy">
+                    <div class="card-image">
+                        <i data-lucide="image" class="placeholder-icon"></i>
+                        <!-- لتغيير الصورة، ضع الرابط داخل src -->
+                        <img src="برجر فراخ.png" alt="برجر فراخ">
+                    </div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span>
+                        <h3 class="product-name">برجر فراخ</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c1', 1)"><i data-lucide="plus" size="16"></i></button>
+                                <input type="text" class="qty-input" id="qty-c1" value="1" readonly>
+                                <button class="qty-btn" onclick="updateQty('c1', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div>
+                            <button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- نهاية بلوك منتج -->
+
+                <div class="product-card" data-id="c2" data-name="برجر جريل" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="برجر جريل.jfif" alt="برجر جريل"></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">برجر جريل</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c2', 1)"><i data-lucide="plus" size="16"></i></button>
+                                <input type="text" class="qty-input" id="qty-c2" value="1" readonly>
+                                <button class="qty-btn" onclick="updateQty('c2', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div>
+                            <button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="c3" data-name="برجر تشيز" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="برجر تشيز.jfif" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">برجر تشيز</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c3', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-c3" value="1" readonly><button class="qty-btn" onclick="updateQty('c3', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="c4" data-name="كوردن بلو" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="كوردن بلو.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">كوردن بلو</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c4', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-c4" value="1" readonly><button class="qty-btn" onclick="updateQty('c4', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="c5" data-name="ناجتس" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="ناجتس.jfif" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">ناجتس</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c5', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-c5" value="1" readonly><button class="qty-btn" onclick="updateQty('c5', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="c6" data-name="تشيكن كييف" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="تشيكن كييف.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">تشيكن كييف</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c6', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-c6" value="1" readonly><button class="qty-btn" onclick="updateQty('c6', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="c7" data-name="كفته بانيه" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="كفته بانيه.jfif" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">كفته بانيه</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c7', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-c7" value="1" readonly><button class="qty-btn" onclick="updateQty('c7', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="c8" data-name="ستربس" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="استربس.jfif" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">ستربس</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c8', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-c8" value="1" readonly><button class="qty-btn" onclick="updateQty('c8', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="c9" data-name="بانيه" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="بانيه.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">بانيه</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c9', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-c9" value="1" readonly><button class="qty-btn" onclick="updateQty('c9', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="c10" data-name="كفته مشويه" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="كفته مشويه.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">كفته مشويه</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c10', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-c10" value="1" readonly><button class="qty-btn" onclick="updateQty('c10', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="c11" data-name="كفته لبناني" data-category="Crispy">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="كفته لبناني.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Crispy</span><h3 class="product-name">كفته لبناني</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('c11', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-c11" value="1" readonly><button class="qty-btn" onclick="updateQty('c11', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- قسم المتبل (Spiced) -->
+        <!-- ============================================== -->
+        <section id="spiced" class="menu-section">
+            <h2 class="section-title">Spiced <span>(متبل)</span></h2>
+            <div class="grid">
+                
+                <div class="product-card" data-id="s1" data-name="فرخه متبله" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="فرخه متبله.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">فرخه متبله</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s1', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s1" value="1" readonly><button class="qty-btn" onclick="updateQty('s1', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s2" data-name="فاهيتا" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="فاهيتا.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">فاهيتا</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s2', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s2" value="1" readonly><button class="qty-btn" onclick="updateQty('s2', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s3" data-name="شيش طاووق" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="شيش.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">شيش طاووق</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s3', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s3" value="1" readonly><button class="qty-btn" onclick="updateQty('s3', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s4" data-name="شاورما متبله" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="شاورما.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">شاورما متبله</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s4', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s4" value="1" readonly><button class="qty-btn" onclick="updateQty('s4', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s5" data-name="شاورما تندوري" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="شاورما تندوري.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">شاورما تندوري</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s5', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s5" value="1" readonly><button class="qty-btn" onclick="updateQty('s5', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s6" data-name="دبابيس متبله" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="دبابيس متبله.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">دبابيس متبله</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s6', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s6" value="1" readonly><button class="qty-btn" onclick="updateQty('s6', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s7" data-name="فرخه يوناني" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="فرخه يوناني.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">فرخه يوناني</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s7', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s7" value="1" readonly><button class="qty-btn" onclick="updateQty('s7', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s8" data-name="فرخه تندوري" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="فرخه تندوري.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">فرخه تندوري</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s8', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s8" value="1" readonly><button class="qty-btn" onclick="updateQty('s8', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s9" data-name="فيليه يوناني" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="فيليه يوناني.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">فيليه يوناني</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s9', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s9" value="1" readonly><button class="qty-btn" onclick="updateQty('s9', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s10" data-name="فيليه تندوري" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="فيليه تندوري.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">فيليه تندوري</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s10', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s10" value="1" readonly><button class="qty-btn" onclick="updateQty('s10', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="s11" data-name="فيليه مشوي" data-category="Spiced">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="فيليه مشوي.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Spiced</span><h3 class="product-name">فيليه مشوي</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('s11', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-s11" value="1" readonly><button class="qty-btn" onclick="updateQty('s11', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- قسم الطازج (Raw) -->
+        <!-- ============================================== -->
+        <section id="raw" class="menu-section">
+            <h2 class="section-title">Raw <span>(طازج)</span></h2>
+            <div class="grid">
+
+                <div class="product-card" data-id="r1" data-name="فرخه كامله" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="فرخه كامله.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">فرخه كامله</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r1', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r1" value="1" readonly><button class="qty-btn" onclick="updateQty('r1', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r2" data-name="دبابيس" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="دبابيس.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">دبابيس</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r2', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r2" value="1" readonly><button class="qty-btn" onclick="updateQty('r2', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r3" data-name="اوراك" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="اوراك.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">اوراك</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r3', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r3" value="1" readonly><button class="qty-btn" onclick="updateQty('r3', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r4" data-name="اجنحه" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="اجنحه.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">اجنحه</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r4', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r4" value="1" readonly><button class="qty-btn" onclick="updateQty('r4', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r5" data-name="بانيه" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="بانيهه.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">بانيه</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r5', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r5" value="1" readonly><button class="qty-btn" onclick="updateQty('r5', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r6" data-name="صدور مخليه" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="صدور مخليه.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">صدور مخليه</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r6', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r6" value="1" readonly><button class="qty-btn" onclick="updateQty('r6', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r7" data-name="شيش طاووق" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="شيش طاووق.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">شيش طاووق</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r7', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r7" value="1" readonly><button class="qty-btn" onclick="updateQty('r7', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r8" data-name="حمام كداب" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="حمام كداب.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">حمام كداب</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r8', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r8" value="1" readonly><button class="qty-btn" onclick="updateQty('r8', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r9" data-name="بط ابيض" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="بط ابيض.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">بط ابيض</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r9', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r9" value="1" readonly><button class="qty-btn" onclick="updateQty('r9', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r10" data-name="بط سوداني" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="بط سوداني.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">بط سوداني</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r10', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r10" value="1" readonly><button class="qty-btn" onclick="updateQty('r10', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r11" data-name="ارانب" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="ارانب.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">ارانب</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r11', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r11" value="1" readonly><button class="qty-btn" onclick="updateQty('r11', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r12" data-name="رومبي ابيض و اسود" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="رومي ابيض و اسود.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">رومبي ابيض و اسود</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r12', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r12" value="1" readonly><button class="qty-btn" onclick="updateQty('r12', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="r13" data-name="حمام وسمان" data-category="Raw">
+                    <div class="card-image"><i data-lucide="image" class="placeholder-icon"></i><img src="حمام وسمان.png" alt=""></div>
+                    <div class="card-body">
+                        <span class="product-category">Raw</span><h3 class="product-name">حمام وسمان</h3>
+                        <div class="card-footer">
+                            <div class="qty-wrapper">
+                                <button class="qty-btn" onclick="updateQty('r13', 1)"><i data-lucide="plus" size="16"></i></button><input type="text" class="qty-input" id="qty-r13" value="1" readonly><button class="qty-btn" onclick="updateQty('r13', -1)"><i data-lucide="minus" size="16"></i></button>
+                            </div><button class="btn-add" onclick="addToCart(this)">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- سلة المشتريات (بدون أسعار) -->
+    <div class="cart-overlay" id="cart-overlay">
+        <aside class="cart-drawer">
+            <div class="cart-header">
+                <h3>سلة الطلبات</h3>
+                <button class="cart-close" onclick="toggleCart()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <div class="cart-body" id="cart-items">
+                <!-- المحتوى يتولد عبر الجافاسكريبت -->
+                <div class="empty-cart">
+                    <i data-lucide="shopping-cart" size="48"></i>
+                    <p>السلة فارغة حالياً</p>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <textarea class="cart-notes" id="cart-notes" rows="2" placeholder="ملاحظات إضافية (مثال: بدون بهارات...)"></textarea>
+                <button class="btn-whatsapp" onclick="sendOrder()">
+                    تأكيد وإرسال واتساب
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- زر الواتساب العائم -->
+    <a href="https://wa.me/201037327366" target="_blank" class="floating-wa">
+        <i data-lucide="message-circle" size="28"></i>
+    </a>
+
+    <!-- الفوتر -->
+    <footer>
+        © 2026 – Designed & Developed by ossama yasser
+    </footer>
+
+    <!-- 
+    ========================================================
+    الجافاسكريبت (مبسط ونظيف)
+    ========================================================
+    -->
+    <script>
+        // تفعيل الأيقونات
+        lucide.createIcons();
+
+        // مصفوفة لتخزين بيانات السلة
+        let cart = [];
+
+        // تحديث الكمية داخل البطاقة
+        function updateQty(id, change) {
+            const input = document.getElementById(`qty-${id}`);
+            let val = parseInt(input.value) + change;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        // إضافة للمنتج للسلة
+        function addToCart(btnElement) {
+            const card = btnElement.closest('.product-card');
+            const id = card.getAttribute('data-id');
+            const name = card.getAttribute('data-name');
+            const category = card.getAttribute('data-category');
+            const qtyInput = document.getElementById(`qty-${id}`);
+            const qty = parseInt(qtyInput.value);
+
+            // التحقق إذا كان المنتج موجود مسبقاً
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ id, name, category, qty });
+            }
+
+            // إعادة الكمية الافتراضية لـ 1 بعد الإضافة
+            qtyInput.value = 1;
+
+            // تغيير شكل الزر مؤقتاً كدليل على النجاح
+            const originalText = btnElement.innerText;
+            btnElement.innerText = "تمت الإضافة";
+            btnElement.style.backgroundColor = "var(--text-primary)";
+            btnElement.style.color = "var(--bg-body)";
+            
+            setTimeout(() => {
+                btnElement.innerText = originalText;
+                btnElement.style.backgroundColor = "";
+                btnElement.style.color = "";
+            }, 1000);
+
+            updateCartUI();
+        }
+
+        // حذف منتج من السلة
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        // تحديث واجهة السلة
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const badge = document.getElementById('cart-count');
+            
+            // حساب إجمالي القطع
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.innerText = totalQty;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i data-lucide="shopping-cart" size="48"></i>
+                        <p>السلة فارغة حالياً</p>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            // رسم المنتجات
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <span>الكمية: ${item.qty} | ${item.category}</span>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart('${item.id}')">
+                        <i data-lucide="trash-2" size="20"></i>
+                    </button>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        // فتح وإغلاق السلة
+        function toggleCart() {
+            document.getElementById('cart-overlay').classList.toggle('active');
+        }
+
+        // إغلاق السلة عند الضغط بالخارج
+        document.getElementById('cart-overlay').addEventListener('click', function(e) {
+            if (e.target === this) toggleCart();
+        });
+
+        // التمرير السلس للمنيو
+        function scrollToMenu() {
+            document.getElementById('crispy').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // تفاعل شريط الأقسام مع التمرير
+        const sections = document.querySelectorAll('.menu-section');
+        const navLinks = document.querySelectorAll('.cat-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // توليد رسالة الواتساب وإرسالها
+        function sendOrder() {
+            if (cart.length === 0) {
+                alert('عفواً، السلة فارغة!');
+                return;
+            }
+
+            let message = "السلام عليكم\nحابب أستفسر عن الأسعار وتأكيد الطلب:\n\n";
+            
+            // تقسيم الطلبات حسب الفئة كما هو مطلوب
+            const categories = ['Crispy', 'Spiced', 'Raw'];
+            
+            categories.forEach(cat => {
+                const items = cart.filter(item => item.category === cat);
+                if (items.length > 0) {
+                    message += `[${cat}]\n`;
+                    items.forEach(item => {
+                        message += `- ${item.name} × ${item.qty}\n`;
+                    });
+                    message += "\n";
+                }
+            });
+
+            const notes = document.getElementById('cart-notes').value.trim();
+            if (notes) {
+                message += `ملاحظات إضافية:\n${notes}\n\n`;
+            }
+
+            message += "في انتظار السعر والتأكيد";
+
+            // تشفير الرسالة للرابط
+            const encodedMessage = encodeURIComponent(message);
+            const waNumber = "201037327366"; // كود مصر مضاف
+            const waURL = `https://wa.me/${waNumber}?text=${encodedMessage}`;
+            
+            window.open(waURL, '_blank');
+        }
+    </script>
+</body>
+</html>
